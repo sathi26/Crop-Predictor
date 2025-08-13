@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Crop Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>🌾 Crop Prediction System</h1>
+        <form method="POST" action="/predict">
+            {% for field in ['N', 'P', 'K', 'temperature', 'humidity', 'ph', 'rainfall'] %}
+                <div class="form-group">
+                    <label for="{{ field }}">{{ field.capitalize() }}:</label>
+                    <input type="number" step="any" name="{{ field }}" required>
+                </div>
+            {% endfor %}
+            <button type="submit">Predict Crop</button>
+        </form>
+
+        {% if result %}
+            <div class="result">
+                <h2>{{ result }}</h2>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
